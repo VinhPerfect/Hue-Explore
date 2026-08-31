@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_photo_attachment.xml
+    Thẻ đính kèm ảnh thực tế trong màn hình Viết đánh giá
+    Bao gồm nút upload (nếu vị trí 0) hoặc thumbnail ảnh + nút X xóa ảnh
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="96dp"
+    android:layout_height="96dp"
+    android:layout_marginEnd="16dp">
+
+    <!-- Container Thumbnail Ảnh -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardThumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/outline_variant"
+        app:strokeWidth="1dp">
+
+        <ImageView
+            android:id="@+id/ivAttachedPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/ic_food_placeholder" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Nút X (Xóa ảnh) ở góc trên bên phải -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRemovePhoto"
+        style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:backgroundTint="@color/attachment_overlay"
+        app:icon="@drawable/ic_close"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconTint="@color/on_primary"
+        app:cornerRadius="12dp" />
+
+</FrameLayout>
