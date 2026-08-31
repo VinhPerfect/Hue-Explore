@@ -1,0 +1,20 @@
+{
+  "name": "local-food-finder-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local development utilities for the Android Local Food Finder project",
+  "scripts": {
+    "seed:dry-run": "node scripts/seed-firestore.js --dry-run",
+    "seed:firestore": "node scripts/seed-firestore.js",
+    "seed:additional:dry-run": "node scripts/seed-additional-firestore.js --dry-run",
+    "seed:additional": "node scripts/seed-additional-firestore.js",
+    "seed:menu-items": "node scripts/seed-menu-items.js",
+    "seed:entertainment:dry-run": "node scripts/seed-entertainment.js --dry-run",
+    "seed:entertainment": "node scripts/seed-entertainment.js",
+    "ratings:dry-run": "node scripts/recalculate-restaurant-ratings.js --dry-run",
+    "ratings:recalculate": "node scripts/recalculate-restaurant-ratings.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0"
+  }
+}
