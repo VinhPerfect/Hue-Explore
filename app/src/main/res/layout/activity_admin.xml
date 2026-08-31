@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".AdminActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/surface"
+        android:elevation="4dp"
+        android:paddingHorizontal="8dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminMenu"
+            style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:visibility="gone"
+            android:contentDescription="@string/admin_system_management"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_menu"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/primary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvAdminAppBarTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/admin_title"
+            android:textColor="@color/primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="20sp"
+            app:autoSizeMinTextSize="16sp"
+            app:autoSizeStepGranularity="1sp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnAdminLogout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminLogout"
+            style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/admin_logout"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_logout"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/on_surface_variant"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/admin_screen_margin"
+            android:paddingTop="@dimen/admin_spacing_xl"
+            android:paddingEnd="@dimen/admin_screen_margin"
+            android:paddingBottom="48dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivAdminAvatar"
+                    android:layout_width="@dimen/admin_avatar_size"
+                    android:layout_height="@dimen/admin_avatar_size"
+                    android:background="@drawable/bg_circle"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/admin_avatar_description"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_person_placeholder" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/admin_spacing_md"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvAdminGreeting"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_greeting_default"
+                        android:textColor="@color/on_surface"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        app:autoSizeMaxTextSize="20sp"
+                        app:autoSizeMinTextSize="16sp"
+                        app:autoSizeStepGranularity="1sp"
+                        app:autoSizeTextType="uniform" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/admin_spacing_xs"
+                        android:text="@string/admin_subtitle"
+                        android:textColor="@color/on_surface_variant"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <GridLayout
+                android:id="@+id/gridAdminStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/admin_spacing_xl"
+                android:alignmentMode="alignMargins"
+                android:columnCount="2"
+                android:columnOrderPreserved="false"
+                android:rowCount="2"
+                android:useDefaultMargins="false">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_columnWeight="1"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="@dimen/admin_card_radius"
+                    app:cardElevation="@dimen/admin_card_elevation">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="@dimen/admin_spacing_md">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:maxLines="2"
+                                android:text="@string/admin_total_restaurants"
+                                android:textAllCaps="true"
+                                android:textColor="@color/on_surface_variant"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_category_circle"
+                                android:padding="7dp"
+                                android:src="@drawable/ic_ramen_dining"
+                                app:tint="@color/primary" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvTotalRestaurants"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/loading_placeholder"
+                            android:textColor="@color/on_surface"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            app:autoSizeMaxTextSize="30sp"
+                            app:autoSizeMinTextSize="20sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_columnWeight="1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="@dimen/admin_card_radius"
+                    app:cardElevation="@dimen/admin_card_elevation">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="@dimen/admin_spacing_md">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:maxLines="2"
+                                android:text="@string/admin_total_users"
+                                android:textAllCaps="true"
+                                android:textColor="@color/on_surface_variant"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_category_circle"
+                                android:padding="7dp"
+                                android:src="@drawable/ic_person"
+                                app:tint="@color/primary" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvTotalUsers"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/loading_placeholder"
+                            android:textColor="@color/on_surface"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            app:autoSizeMaxTextSize="30sp"
+                            app:autoSizeMinTextSize="20sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_columnWeight="1"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="@dimen/admin_card_radius"
+                    app:cardElevation="@dimen/admin_card_elevation">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="@dimen/admin_spacing_md">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:maxLines="2"
+                                android:text="@string/admin_total_reviews"
+                                android:textAllCaps="true"
+                                android:textColor="@color/on_surface_variant"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_category_circle"
+                                android:padding="7dp"
+                                android:src="@drawable/ic_star_filled"
+                                app:tint="@color/primary" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvTotalReviews"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/loading_placeholder"
+                            android:textColor="@color/on_surface"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            app:autoSizeMaxTextSize="30sp"
+                            app:autoSizeMinTextSize="20sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="132dp"
+                    android:layout_columnWeight="1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/surface_container_lowest"
+                    app:cardCornerRadius="@dimen/admin_card_radius"
+                    app:cardElevation="@dimen/admin_card_elevation">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="@dimen/admin_spacing_md">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:maxLines="2"
+                                android:text="@string/admin_total_reports"
+                                android:textAllCaps="true"
+                                android:textColor="@color/on_surface_variant"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_category_circle"
+                                android:padding="7dp"
+                                android:src="@drawable/ic_flag"
+                                app:tint="@color/error" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvTotalReports"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/loading_placeholder"
+                            android:textColor="@color/on_surface"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            app:autoSizeMaxTextSize="30sp"
+                            app:autoSizeMinTextSize="20sp"
+                            app:autoSizeStepGranularity="1sp"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </GridLayout>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" app:cardBackgroundColor="@color/surface_container_lowest" app:cardCornerRadius="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/admin_pending_reviews" android:textColor="@color/on_surface_variant" />
+                        <TextView android:id="@+id/tvPendingReviews" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/loading_placeholder" android:textColor="@color/on_surface" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/admin_spacing_xl"
+                android:layout_marginBottom="@dimen/admin_spacing_lg"
+                android:text="@string/admin_system_management"
+                android:textColor="@color/on_surface"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:ellipsize="end"
+                android:maxLines="2"
+                app:autoSizeMaxTextSize="20sp"
+                app:autoSizeMinTextSize="16sp"
+                app:autoSizeStepGranularity="1sp"
+                app:autoSizeTextType="uniform" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageRestaurants"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="80dp"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/admin_spacing_md">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_category_circle" android:padding="12dp" android:src="@drawable/ic_ramen_dining" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_food_group" android:textColor="@color/on_surface" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_food_group_desc" android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="@drawable/bg_category_circle" android:padding="12dp"
+                        android:src="@drawable/ic_menu" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/admin_manage_items" android:textColor="@color/on_surface"
+                            android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="@string/admin_manage_items_desc"
+                            android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                        android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageFoodFeatured"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_star_filled" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_food_featured" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageVideos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="80dp"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_category_circle"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_play_arrow"
+                        app:tint="@color/primary" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_manage_videos"
+                            android:textColor="@color/on_surface"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/admin_manage_videos_desc"
+                            android:textColor="@color/on_surface_variant"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainments"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="@drawable/bg_category_circle" android:padding="12dp"
+                        android:src="@drawable/ic_amusement" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/admin_entertainment_group" android:textColor="@color/on_surface"
+                            android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="@string/admin_entertainment_group_desc"
+                            android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                        android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainmentCategories"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_menu" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_entertainment_categories" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainmentFeatured"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_star_filled" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_entertainment_featured" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainmentServices"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_sport" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_entertainment_services" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainmentVideos"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_play_arrow" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_entertainment_videos" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageEntertainmentReviews"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:clickable="true" android:focusable="true" android:visibility="gone"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="@dimen/admin_card_radius"
+                app:cardElevation="@dimen/admin_card_elevation">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_star_filled" android:drawablePadding="16dp"
+                    android:gravity="center_vertical" android:minHeight="72dp" android:padding="16dp"
+                    android:text="@string/admin_manage_entertainment_reviews" android:textColor="@color/on_surface"
+                    android:ellipsize="end" android:maxLines="2"
+                    android:textSize="15sp" android:textStyle="bold"
+                    app:autoSizeTextType="uniform" app:autoSizeMinTextSize="12sp"
+                    app:autoSizeMaxTextSize="15sp" app:autoSizeStepGranularity="1sp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageUsers"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest" app:cardCornerRadius="@dimen/admin_card_radius" app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_category_circle" android:padding="12dp" android:src="@drawable/ic_person" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_manage_users" android:textColor="@color/on_surface" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_manage_users_desc" android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageReviews"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest" app:cardCornerRadius="@dimen/admin_card_radius" app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_category_circle" android:padding="12dp" android:src="@drawable/ic_star_filled" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_manage_reviews" android:textColor="@color/on_surface" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_manage_reviews_desc" android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageCategories"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:visibility="gone"
+                app:cardBackgroundColor="@color/surface_container_lowest" app:cardCornerRadius="@dimen/admin_card_radius" app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_category_circle" android:padding="12dp" android:src="@drawable/ic_menu" app:tint="@color/primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_manage_categories" android:textColor="@color/on_surface" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_manage_categories_desc" android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardManageReports"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/surface_container_lowest" app:cardCornerRadius="@dimen/admin_card_radius" app:cardElevation="@dimen/admin_card_elevation">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="80dp" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_category_circle" android:padding="12dp" android:src="@drawable/ic_flag" app:tint="@color/error" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/admin_manage_reports" android:textColor="@color/on_surface" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/admin_manage_reports_desc" android:textColor="@color/on_surface_variant" android:textSize="13sp" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_arrow_forward" app:tint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
