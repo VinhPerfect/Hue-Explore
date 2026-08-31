@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_category.xml
+    Item cho RecyclerView rvCategories (cuộn ngang)
+    Ánh xạ từ: <div class="flex flex-col items-center gap-sm shrink-0 snap-start group cursor-pointer">
+    Gồm: Icon vòng tròn + Label text bên dưới (Món nước, Cơm tấm, Ăn vặt, Đặc sản, Cà phê)
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutCategoryItem"
+    android:layout_width="104dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="0dp"
+    android:paddingEnd="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:minWidth="80dp"
+    android:foreground="?attr/selectableItemBackgroundBorderless">
+
+    <!-- Thumbnail vuông bo góc dùng chung cho Food và Entertainment. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/frameCategoryIcon"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        app:cardBackgroundColor="@color/surface_container_low"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <!-- Icon danh mục (Material Symbol) -->
+        <!-- Ánh xạ từ: <span class="material-symbols-outlined text-[28px] text-primary"> -->
+        <ImageView
+            android:id="@+id/ivCategoryIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/ic_ramen_dining" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- NHÃN DANH MỤC -->
+    <!-- Ánh xạ từ: <span class="font-label-sm text-label-sm text-on-surface-variant">Món nước</span> -->
+    <TextView
+        android:id="@+id/tvCategoryLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="12sp"
+        android:fontFamily="sans-serif"
+        android:textStyle="normal"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:minHeight="34dp"
+        app:autoSizeMaxTextSize="12sp"
+        app:autoSizeMinTextSize="11sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform" />
+
+</LinearLayout>
