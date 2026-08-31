@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        app:elevation="3dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarProfile"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            app:navigationIcon="@drawable/ic_menu"
+            app:navigationIconTint="@color/primary"
+            app:title="@string/profile_title"
+            app:titleCentered="true"
+            app:titleTextColor="@color/on_background" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profileScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:id="@+id/contentProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp"
+            android:visibility="invisible">
+
+            <FrameLayout
+                android:layout_width="124dp"
+                android:layout_height="124dp"
+                android:layout_gravity="center_horizontal">
+
+                <ImageView
+                    android:id="@+id/ivProfileAvatar"
+                    android:layout_width="112dp"
+                    android:layout_height="112dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/profile_avatar"
+                    android:padding="5dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_person_placeholder" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditProfile"
+                    style="@style/Widget.MaterialComponents.Button.Icon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="bottom|end"
+                    android:contentDescription="@string/profile_edit"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:backgroundTint="@color/primary_container"
+                    app:cornerRadius="22dp"
+                    app:icon="@drawable/ic_edit_square"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconTint="@color/on_primary_container" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvProfileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:textColor="@color/on_background"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:ellipsize="end"
+                android:maxLines="2"
+                app:autoSizeMaxTextSize="22sp"
+                app:autoSizeMinTextSize="16sp"
+                app:autoSizeStepGranularity="1sp"
+                app:autoSizeTextType="uniform" />
+
+            <TextView
+                android:id="@+id/tvProfileEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="14sp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMember"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:clickable="false"
+                android:text="@string/profile_member"
+                android:textColor="@color/primary"
+                app:chipBackgroundColor="@color/surface_container_high"
+                app:chipIcon="@drawable/ic_star_filled"
+                app:chipIconTint="@color/primary"
+                app:chipStrokeColor="@color/outline_variant"
+                app:chipStrokeWidth="1dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:weightSum="3">
+                <include android:id="@+id/statReviews" layout="@layout/item_profile_stat" />
+                <include android:id="@+id/statFavorites" layout="@layout/item_profile_stat" />
+                <include android:id="@+id/statLikes" layout="@layout/item_profile_stat" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/profile_account_section"
+                android:textAppearance="@style/TextAppearance.HueFood.SectionTitle" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/surface_container_lowest"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/outline_variant"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuEdit"
+                        style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_edit" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_person" app:iconTint="@color/primary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuFavorites" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_favorites" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_favorite_border" app:iconTint="@color/secondary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuEntertainmentFavorites" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/favorites_entertainment_title" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_amusement" app:iconTint="@color/secondary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuReviews" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_reviews" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_star_filled" app:iconTint="@color/primary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuPassword" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_password" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_lock" app:iconTint="@color/on_surface_variant" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuSettings" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_settings" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_settings" app:iconTint="@color/on_surface_variant" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMenuHelp" style="@style/Widget.HueFood.TextButton.Icon"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60dp"
+                        android:drawableEnd="@drawable/ic_arrow_forward" android:drawableTint="@color/on_surface_variant"
+                        android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:text="@string/profile_help" android:textColor="@color/on_surface"
+                        app:icon="@drawable/ic_info" app:iconTint="@color/on_surface_variant" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogout"
+                style="@style/Widget.HueFood.OutlinedButton.Icon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/profile_logout"
+                android:textColor="@color/error"
+                app:icon="@drawable/ic_logout"
+                app:iconTint="@color/error"
+                app:strokeColor="@color/error"
+                app:strokeWidth="2dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progressProfile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/surface"
+        app:elevation="10dp"
+        app:itemIconTint="@color/bottom_nav_icon_selector"
+        app:itemTextColor="@color/bottom_nav_text_selector"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bottom_nav" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

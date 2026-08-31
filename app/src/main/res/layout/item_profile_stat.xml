@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="0dp"
+    android:layout_height="wrap_content" android:minHeight="112dp" android:layout_weight="1" android:layout_margin="4dp"
+    app:cardCornerRadius="14dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/surface_container_lowest">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical" android:padding="6dp">
+        <ImageView android:id="@+id/ivStatIcon" android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_marginBottom="5dp" android:contentDescription="@null" />
+        <TextView android:id="@+id/tvStatValue" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="@string/count_zero" android:textColor="@color/primary"
+            android:textSize="22sp" android:textStyle="bold" android:maxLines="1"
+            app:autoSizeTextType="uniform" app:autoSizeMinTextSize="16sp"
+            app:autoSizeMaxTextSize="22sp" app:autoSizeStepGranularity="1sp" />
+        <TextView android:id="@+id/tvStatLabel" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:gravity="center" android:maxLines="2" android:ellipsize="end"
+            android:textColor="@color/on_surface_variant" android:textSize="12sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
