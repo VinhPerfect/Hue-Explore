@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbarSettings"
+        android:layout_width="match_parent" android:layout_height="64dp"
+        app:navigationIcon="@drawable/ic_arrow_back" app:navigationContentDescription="@string/back"
+        app:title="@string/drawer_settings" />
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/screen_margin">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/settings_general" android:textAppearance="@style/TextAppearance.HueFood.SectionTitle" />
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.HueFood.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnTheme"
+                        style="@style/Widget.HueFood.TextButton.Icon" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:textColor="@color/on_surface" app:icon="@drawable/ic_palette" app:iconTint="@color/primary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnNotificationPermission"
+                        style="@style/Widget.HueFood.TextButton.Icon" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:textColor="@color/on_surface" app:icon="@drawable/ic_notifications" app:iconTint="@color/primary" />
+                    <View style="@style/ProfileDivider" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnLocationPermission"
+                        style="@style/Widget.HueFood.TextButton.Icon" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                        android:textColor="@color/on_surface" app:icon="@drawable/ic_location_on" app:iconTint="@color/primary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl" android:text="@string/settings_account"
+                android:textAppearance="@style/TextAppearance.HueFood.SectionTitle" />
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.HueFood.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnChangePassword"
+                    style="@style/Widget.HueFood.TextButton.Icon" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                    android:text="@string/profile_password" android:textColor="@color/on_surface"
+                    app:icon="@drawable/ic_lock" app:iconTint="@color/primary" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxl" android:text="@string/settings_application"
+                android:textAppearance="@style/TextAppearance.HueFood.SectionTitle" />
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.HueFood.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginBottom="@dimen/spacing_xxl">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAbout"
+                    style="@style/Widget.HueFood.TextButton.Icon" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="60dp" android:gravity="start|center_vertical" android:paddingHorizontal="16dp"
+                    android:text="@string/settings_about_hue_food" android:textColor="@color/on_surface"
+                    app:icon="@drawable/ic_info" app:iconTint="@color/primary" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
