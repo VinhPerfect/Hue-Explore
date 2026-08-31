@@ -1,0 +1,26 @@
+# Android / Gradle
+*.iml
+.gradle/
+build/
+*/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Android Studio / IntelliJ
+.idea/
+.DS_Store
+
+# Node.js
+node_modules/
+
+# Firebase client config
+app/google-services.json
+
+# Firebase Admin credentials / secrets
+secrets/
+service-account.json
+**/service-account*.json
+*.jks
+*.keystore
