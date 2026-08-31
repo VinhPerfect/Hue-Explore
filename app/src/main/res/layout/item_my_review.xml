@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Widget.HueFood.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="12dp">
+        <ImageView android:id="@+id/ivRestaurantThumbnail" android:layout_width="84dp" android:layout_height="96dp"
+            android:background="@drawable/bg_rounded_12" android:clipToOutline="true"
+            android:contentDescription="@string/home_restaurant_image" android:scaleType="centerCrop"
+            android:src="@drawable/ic_food_placeholder" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tvRestaurantName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:ellipsize="end" android:maxLines="2" android:textAppearance="@style/TextAppearance.HueFood.CardTitle"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="13sp"
+                app:autoSizeMaxTextSize="17sp" app:autoSizeStepGranularity="1sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical">
+                <RatingBar android:id="@+id/ratingReview" style="?android:attr/ratingBarStyleSmall" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:isIndicator="true" android:numStars="5" android:stepSize="0.5" />
+                <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:background="@drawable/bg_price_badge" android:paddingHorizontal="7dp"
+                    android:paddingVertical="3dp" android:textColor="@color/success" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/tvContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:ellipsize="end" android:maxLines="3" android:textColor="@color/on_surface" android:textSize="14sp" />
+            <TextView android:id="@+id/tvModerationNote" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="@color/error" android:textSize="12sp" android:visibility="gone" />
+            <TextView android:id="@+id/tvDate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
