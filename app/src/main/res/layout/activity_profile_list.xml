@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:background="@color/surface"
+        app:navigationIcon="@drawable/ic_arrow_back" app:navigationContentDescription="@string/back"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+    <HorizontalScrollView
+        android:id="@+id/scrollFavoriteFilter"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFavoriteFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+            <com.google.android.material.chip.Chip android:id="@+id/chipFavoriteAll"
+                style="@style/Widget.MaterialComponents.Chip.Filter" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:checked="true" android:text="@string/place_type_all" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipFavoriteFood"
+                style="@style/Widget.MaterialComponents.Chip.Filter" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/place_type_food" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipFavoriteEntertainment"
+                style="@style/Widget.MaterialComponents.Chip.Filter" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/place_type_entertainment" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+    <ProgressBar android:id="@+id/progressList" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/scrollFavoriteFilter" app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+    <LinearLayout android:id="@+id/layoutEmpty" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:gravity="center" android:orientation="vertical" android:padding="32dp" android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/scrollFavoriteFilter" app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <ImageView android:id="@+id/ivEmptyState" android:layout_width="64dp" android:layout_height="64dp"
+            android:background="@drawable/bg_category_circle" android:contentDescription="@null" android:padding="16dp"
+            android:src="@drawable/ic_favorite_border" app:tint="@color/primary" />
+        <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:gravity="center" android:textAppearance="@style/TextAppearance.HueFood.CardTitle" />
+        <TextView android:id="@+id/tvEmptySubtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center" android:textColor="@color/on_surface_variant" android:textSize="14sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnEmptyAction"
+            style="@style/Widget.HueFood.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:layout_marginTop="16dp" android:text="@string/favorites_explore" android:visibility="gone" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvItems" android:layout_width="0dp" android:layout_height="0dp"
+        android:padding="16dp" android:clipToPadding="false" app:layout_constraintTop_toBottomOf="@id/scrollFavoriteFilter"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavView" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavView"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:visibility="gone"
+        android:background="@color/surface" app:elevation="8dp" app:menu="@menu/menu_bottom_nav"
+        app:itemIconTint="@color/bottom_nav_icon_selector" app:itemTextColor="@color/bottom_nav_text_selector"
+        app:labelVisibilityMode="labeled" app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
