@@ -1,0 +1,178 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function ownsUser(userId) {
+      return verified() && request.auth.uid == userId;
+    }
+
+    function activeUser() {
+      return verified()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid))
+          .data.get("accountStatus", "active") == "active";
+    }
+
+    function isAdmin() {
+      return activeUser()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function optionalHttps(value) {
+      return value is string && (value == "" || value.matches("https://.*"));
+    }
+
+    function validImageUrls(values) {
+      return values is list && values.size() <= 5
+        && (values.size() < 1 || optionalHttps(values[0]))
+        && (values.size() < 2 || optionalHttps(values[1]))
+        && (values.size() < 3 || optionalHttps(values[2]))
+        && (values.size() < 4 || optionalHttps(values[3]))
+        && (values.size() < 5 || optionalHttps(values[4]));
+    }
+
+    function validReviewTarget(data) {
+      return (data.get("targetType", "food") == "entertainment"
+          && data.targetId is string
+          && data.get("entertainmentId", data.targetId) == data.targetId
+          && exists(/databases/$(database)/documents/entertainments/$(data.targetId)))
+        || (data.get("targetType", "food") == "food"
+          && data.get("restaurantId", data.get("targetId", "")) is string
+          && exists(/databases/$(database)/documents/Restaurants/$(data.get("restaurantId", data.get("targetId", "")))));
+    }
+
+    match /Restaurants/{restaurantId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /menuItems/{menuItemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /restaurantVideos/{videoId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /entertainments/{entertainmentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /entertainmentCategories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /entertainmentServices/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /entertainmentVideos/{videoId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if ownsUser(userId) || isAdmin();
+      allow create: if ownsUser(userId)
+        && request.auth.token.email_verified == true
+        && request.resource.data.role == "user"
+        && request.resource.data.accountStatus == "active"
+        && request.resource.data.emailVerified == true
+        && request.resource.data.email == request.auth.token.email
+        && optionalHttps(request.resource.data.avatarUrl)
+        && request.resource.data.keys().hasOnly([
+          "displayName", "email", "avatarUrl", "role", "reviewCount",
+          "emailVerified", "accountStatus", "createdAt", "updatedAt"
+        ]);
+      allow update: if ownsUser(userId)
+        && activeUser()
+        && optionalHttps(request.resource.data.avatarUrl)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["displayName", "avatarUrl", "updatedAt"]);
+      allow update, delete: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if resource.data.status == "approved"
+        || (activeUser() && (resource.data.userId == request.auth.uid || isAdmin()));
+      allow create: if activeUser()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "pending"
+        && validReviewTarget(request.resource.data)
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.content is string
+        && validImageUrls(request.resource.data.imageUrls)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if activeUser()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && validImageUrls(request.resource.data.imageUrls)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "content", "rating", "foodRating", "spaceRating",
+          "serviceRating", "priceRating", "imageUrls", "updatedAt"
+        ]);
+      allow delete: if activeUser()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status != "approved";
+      allow update, delete: if isAdmin();
+    }
+
+    match /favorites/{favoriteId} {
+      allow create: if activeUser() && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if activeUser() && resource.data.userId == request.auth.uid;
+    }
+
+    match /entertainmentFavorites/{favoriteId} {
+      allow create: if activeUser()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.entertainmentId is string
+        && exists(/databases/$(database)/documents/entertainments/$(request.resource.data.entertainmentId));
+      allow read, update, delete: if activeUser()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /reviewLikes/{likeId} {
+      allow read: if activeUser();
+      allow create: if activeUser() && request.resource.data.userId == request.auth.uid;
+      allow delete: if activeUser() && resource.data.userId == request.auth.uid;
+    }
+
+    match /viewHistory/{historyId} {
+      allow create: if activeUser()
+        && request.resource.data.userId == request.auth.uid;
+      allow read, delete: if activeUser()
+        && resource.data.userId == request.auth.uid;
+      allow update: if activeUser()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /reports/{reportId} {
+      allow create: if activeUser() && request.resource.data.reporterId == request.auth.uid;
+      allow read: if activeUser() && (resource.data.reporterId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+  }
+}
