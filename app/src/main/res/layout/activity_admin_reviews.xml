@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarAdminReviews"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/surface"
+        android:title="@string/admin_reviews_title"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        style="@style/Widget.HueFood.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="4dp"
+        app:hintEnabled="false"
+        app:startIconDrawable="@drawable/ic_search">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etAdminReviewSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/admin_search_reviews"
+            android:imeOptions="actionSearch"
+            android:inputType="textCapSentences"
+            android:maxLines="1"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.chip.ChipGroup xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/chipsAdminReviewPlaces" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp" app:selectionRequired="true" app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewPlaceAll" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/place_type_all" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewPlaceFood" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/place_type_food" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewPlaceEntertainment" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/place_type_entertainment" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.chip.ChipGroup xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/chipsAdminReviews" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp" app:selectionRequired="true" app:singleSelection="true">
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewPending" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="@string/review_status_pending_moderation" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewApproved" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/review_status_approved" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipReviewRejected" style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/review_status_rejected" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAdminReviews"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="16dp" />
+
+        <TextView
+            android:id="@+id/tvAdminReviewsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/admin_reviews_empty"
+            android:textColor="@color/on_surface_variant"
+            android:visibility="gone" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressAdminReviews"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center" />
+    </FrameLayout>
+</LinearLayout>
