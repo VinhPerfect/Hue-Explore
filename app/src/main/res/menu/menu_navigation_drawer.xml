@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/groupDrawerMain" android:checkableBehavior="single">
+        <item android:id="@+id/drawerHome" android:icon="@drawable/ic_home" android:title="@string/drawer_home" />
+        <item android:id="@+id/drawerExplore" android:icon="@drawable/ic_explore" android:title="@string/drawer_explore" />
+        <item android:id="@+id/drawerFavorites" android:icon="@drawable/ic_favorite_border" android:title="@string/drawer_favorites" />
+        <item android:id="@+id/drawerHistory" android:icon="@drawable/ic_schedule" android:title="@string/drawer_history" />
+        <item android:id="@+id/drawerReviews" android:icon="@drawable/ic_star_filled" android:title="@string/drawer_reviews" />
+        <item android:id="@+id/drawerProfile" android:icon="@drawable/ic_person" android:title="@string/drawer_profile" />
+    </group>
+    <group android:id="@+id/groupDrawerSecondary">
+        <item android:id="@+id/drawerSettings" android:icon="@drawable/ic_settings" android:title="@string/drawer_settings" />
+        <item android:id="@+id/drawerAbout" android:icon="@drawable/ic_info" android:title="@string/drawer_about" />
+    </group>
+    <item android:id="@+id/drawerLogout" android:icon="@drawable/ic_logout" android:title="@string/profile_logout" />
+</menu>

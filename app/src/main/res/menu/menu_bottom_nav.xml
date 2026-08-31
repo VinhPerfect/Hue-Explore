@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_bottom_nav.xml
+    Menu cho BottomNavigationView
+    Ánh xạ từ: <nav class="fixed bottom-0"> với 4 tab:
+    Trang chủ (home), Khám phá (explore), Yêu thích (favorite), Cá nhân (person)
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Tab 1: Trang chủ -->
+    <!-- Ánh xạ từ: <button> với icon "home" và label "Trang chủ" (trạng thái ACTIVE) -->
+    <item
+        android:id="@+id/navHome"
+        android:icon="@drawable/ic_home"
+        android:title="@string/drawer_home" />
+
+    <!-- Tab 2: Khám phá -->
+    <!-- Ánh xạ từ: <button> với icon "explore" và label "Khám phá" -->
+    <item
+        android:id="@+id/navExplore"
+        android:icon="@drawable/ic_explore"
+        android:title="@string/drawer_explore" />
+
+    <!-- Tab 3: Yêu thích -->
+    <!-- Ánh xạ từ: <button> với icon "favorite" và label "Yêu thích" -->
+    <item
+        android:id="@+id/navFavorite"
+        android:icon="@drawable/ic_favorite"
+        android:title="@string/drawer_favorites" />
+
+    <!-- Tab 4: Cá nhân -->
+    <!-- Ánh xạ từ: <button> với icon "person" và label "Cá nhân" -->
+    <item
+        android:id="@+id/navProfile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/profile_title" />
+
+</menu>
