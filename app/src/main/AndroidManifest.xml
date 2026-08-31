@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.ss.android.ugc.trill" />
+        <package android:name="com.facebook.katana" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".FoodFinderApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppReviewFood">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <activity android:name=".HomeActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AdminActivity" android:exported="false" />
+        <activity android:name=".AdminSectionActivity" android:exported="false" />
+        <activity android:name=".AdminReviewsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AdminManagementActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AdminEditVideoActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AdminEditEntityActivity" android:exported="false" />
+        <activity android:name=".RestaurantDetailActivity" android:exported="false" />
+        <activity android:name=".RestaurantVideosActivity" android:exported="false" />
+        <activity android:name=".ImageViewerActivity" android:exported="false" />
+        <activity android:name=".WriteReviewActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".EditProfileActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".auth.ChangePasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FavoritesActivity" android:exported="false" />
+        <activity android:name=".ExploreActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MyReviewsActivity" android:exported="false" />
+        <activity android:name=".ViewHistoryActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".AboutActivity" android:exported="false" />
+        <activity android:name=".auth.RegisterActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".auth.VerifyEmailActivity" android:exported="false" />
+        <activity android:name=".auth.LoginActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
