@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="72dp"
+            android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="20dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExploreMenu"
+                style="@style/Widget.MaterialComponents.Button.TextButton.Icon" android:layout_width="48dp"
+                android:layout_height="48dp" android:contentDescription="@string/profile_menu_hint"
+                app:icon="@drawable/ic_menu" app:iconPadding="0dp" app:iconTint="@color/on_surface_variant" />
+            <TextView android:id="@+id/tvExploreTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="8dp" android:text="@string/explore_title"
+                android:ellipsize="end" android:maxLines="1"
+                android:textColor="@color/on_background" android:textSize="20sp" android:textStyle="bold"
+                app:autoSizeTextType="uniform" app:autoSizeMinTextSize="16sp"
+                app:autoSizeMaxTextSize="20sp" app:autoSizeStepGranularity="1sp" />
+        </LinearLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupExplorePlaceType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="12dp"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipExploreAll"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/place_type_all" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipExploreFood"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/place_type_food" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipExploreEntertainment"
+                style="@style/Widget.MaterialComponents.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/place_type_entertainment" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <HorizontalScrollView
+            android:id="@+id/scrollExploreCategoryFilters"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="false"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupCategoryFilters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="12dp"
+                app:chipSpacingHorizontal="8dp"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="20dp">
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="0dp"
+                android:layout_height="56dp" android:layout_weight="1" app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_search" app:boxBackgroundMode="filled"
+                app:boxBackgroundColor="@color/surface_container_low" app:boxCornerRadiusTopStart="28dp"
+                app:boxCornerRadiusTopEnd="28dp" app:boxCornerRadiusBottomStart="28dp"
+                app:boxCornerRadiusBottomEnd="28dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etExploreSearch"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:hint="@string/explore_search_hint" android:inputType="text"
+                    android:imeOptions="actionSearch" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExploreFilter"
+                style="@style/Widget.MaterialComponents.Button.Icon" android:layout_width="52dp"
+                android:layout_height="52dp" android:layout_marginStart="8dp" android:contentDescription="@string/explore_filter"
+                android:insetTop="0dp" android:insetBottom="0dp" app:backgroundTint="@color/surface_container_low"
+                app:cornerRadius="26dp" app:icon="@drawable/ic_filter_list" app:iconPadding="0dp"
+                app:iconTint="@color/on_surface_variant" />
+        </LinearLayout>
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:scrollbars="none" android:fillViewport="false">
+            <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupQuickFilters"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingStart="20dp" android:paddingEnd="20dp" app:singleSelection="false"
+                app:chipSpacingHorizontal="8dp" />
+        </HorizontalScrollView>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+            android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="12dp">
+            <TextView android:id="@+id/tvExploreResultCount" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:textColor="@color/on_surface_variant" android:textSize="14sp" android:textStyle="bold" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnExploreSort"
+                style="@style/Widget.HueFood.TextButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/explore_sort" android:textColor="@color/primary" />
+        </LinearLayout>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvExploreRestaurants"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="20dp" />
+            <ProgressBar android:id="@+id/progressExplore" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center" />
+            <LinearLayout android:id="@+id/layoutExploreEmpty" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center"
+                android:orientation="vertical" android:padding="32dp" android:visibility="gone">
+                <ImageView android:layout_width="52dp" android:layout_height="52dp" android:src="@drawable/ic_search"
+                    app:tint="@color/on_surface_variant" android:contentDescription="@null" />
+                <TextView android:id="@+id/tvExploreEmptyTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:gravity="center" android:text="@string/explore_empty_title"
+                    android:textColor="@color/on_background" android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvExploreEmptySubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:gravity="center" android:text="@string/explore_empty_subtitle"
+                    android:textColor="@color/on_surface_variant" android:textSize="14sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExploreClearFilters"
+                    style="@style/Widget.HueFood.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/explore_clear_filters"
+                    android:textColor="@color/primary" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNavView"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+        android:background="@color/surface" app:elevation="10dp" app:itemIconTint="@color/bottom_nav_icon_selector"
+        app:itemTextColor="@color/bottom_nav_text_selector" app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_bottom_nav" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
