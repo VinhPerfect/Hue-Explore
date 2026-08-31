@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_review.xml
+    Item card cho RecyclerView rvReviews
+    Anh xa tu: <div class="bg-surface-container-lowest p-md rounded-xl border ...">
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardReview"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardBackgroundColor="@color/surface_container_lowest"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/surface_container"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- DONG 1: Avatar + Ten + Sao | Nut Flag -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <!-- Avatar nguoi dung (tron) -->
+            <!-- Anh xa tu: <div class="w-10 h-10 rounded-full bg-cover"> -->
+            <ImageView
+                android:id="@+id/ivReviewerAvatar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:scaleType="centerCrop"
+                android:background="@drawable/bg_circle"
+                android:clipToOutline="true"
+                tools:src="@drawable/ic_person_placeholder"
+                android:layout_marginEnd="12dp" />
+
+            <!-- Ten + Sao + Thoi gian -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Ten nguoi dung -->
+                <!-- Anh xa tu: <h3 class="font-label-lg text-on-surface">Minh Anh</h3> -->
+                <TextView
+                    android:id="@+id/tvReviewerName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Minh Anh"
+                    android:textColor="@color/on_surface"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif" />
+
+                <!-- Hang sao + Thoi gian -->
+                <!-- Anh xa tu: <div class="flex items-center ... gap-2"><span>stars</span><span>2 ngay truoc</span></div> -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="2dp">
+
+                    <!-- RatingBar 5 sao (read-only) -->
+                    <RatingBar
+                        android:id="@+id/ratingBarReview"
+                        style="@style/Widget.AppCompat.RatingBar.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:numStars="5"
+                        android:rating="0"
+                        android:stepSize="0.5"
+                        android:isIndicator="true"
+                        android:progressTint="@color/primary_container"
+                        android:secondaryProgressTint="@color/surface_variant" />
+
+                    <!-- Thoi gian dang -->
+                    <TextView
+                        android:id="@+id/tvReviewDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="• 2 ngày trước"
+                        android:textColor="@color/on_surface_variant"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif"
+                        android:layout_marginStart="4dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Nut Bao cao (Flag) -->
+            <!-- Anh xa tu: <button title="Bao cao"><span>flag</span></button> -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReportReview"
+                style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/report_content_description"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/ic_flag"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconTint="@color/on_surface_variant"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="18dp" />
+
+        </LinearLayout>
+
+        <!-- NOI DUNG DANH GIA -->
+        <!-- Anh xa tu: <p class="font-body-md text-on-surface mb-md">Nuoc dung ngot thanh...</p> -->
+        <TextView
+            android:id="@+id/tvReviewContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Nước dùng ngọt thanh, thịt bò mềm và thơm. Không gian quán rộng rãi và sạch sẽ."
+            android:textColor="@color/on_surface"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif"
+            android:lineSpacingMultiplier="1.4"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ANH MINH HOA (Horizontal scroll thumbnails) -->
+        <!-- Anh xa tu: <div class="flex gap-2"><div class="w-24 h-24 rounded-lg bg-cover cursor-pointer"></div></div> -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvReviewImages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:scrollbars="none"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_review_image"
+            tools:itemCount="1" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

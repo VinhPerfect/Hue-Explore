@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_review_image.xml
+    Thumbnail anh trong item_review (ngang)
+    Anh xa tu: <div class="w-24 h-24 rounded-lg bg-cover cursor-pointer hover:opacity-90">
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="96dp"
+    android:layout_height="96dp"
+    android:layout_marginEnd="8dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+    <ImageView
+        android:id="@+id/ivReviewThumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_rounded_12"
+        android:clipToOutline="true"
+        tools:src="@drawable/ic_food_placeholder" />
+</FrameLayout>
