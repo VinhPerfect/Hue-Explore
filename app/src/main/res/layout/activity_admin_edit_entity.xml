@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbarAdminEdit" android:layout_width="match_parent"
+        android:layout_height="64dp" app:navigationIcon="@drawable/ic_arrow_back" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <ImageView android:id="@+id/ivAdminEntityImage" android:layout_width="match_parent" android:layout_height="180dp"
+                android:scaleType="centerCrop" android:src="@drawable/ic_food_placeholder" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdminChooseCover" style="@style/Widget.HueFood.OutlinedButton.Icon"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="10dp"
+                android:text="@string/admin_choose_cover" app:icon="@drawable/ic_photo_camera" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdminChooseGallery" style="@style/Widget.HueFood.OutlinedButton.Icon"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
+                android:text="@string/admin_choose_gallery" app:icon="@drawable/ic_photo_camera" />
+            <TextView android:id="@+id/tvAdminGalleryCount" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textColor="@color/on_surface_variant" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminName" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="@string/admin_name">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminName" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminType"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/autoAdminType"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminCategorySelector"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:visibility="gone">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/autoAdminCategory"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminDescription" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:hint="@string/admin_description" android:visibility="gone">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminDescription"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textCapSentences|textMultiLine" android:maxLines="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminSecondary" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminSecondary" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminThird" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminThird" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminFourth" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminFourth" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminFifth" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminFifth" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminSixth" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminSixth" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="numberDecimal|numberSigned" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilAdminSeventh" style="@style/Widget.HueFood.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAdminSeventh" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="numberDecimal|numberSigned" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchAdminAvailable"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:checked="true"
+                android:text="@string/admin_item_available" android:visibility="gone" />
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchAdminFeatured"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:checked="false"
+                android:text="@string/admin_featured" android:visibility="gone" />
+            <TextView android:id="@+id/tvAdminEditProgress" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textColor="@color/on_surface_variant" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdminSave" style="@style/Widget.HueFood.PrimaryButton"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:layout_marginTop="20dp" android:text="@string/save" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
